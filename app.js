@@ -12,7 +12,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { toast('No pude guardar en este dispositivo (¿poco espacio?)'); return false; } },
   };
   let notes = LS.get('dicta.notes', []);
-  const settings = Object.assign({ autosave: true, speak: true, lang: 'es-MX', ghRepo: 'UlisesBernalR/notas-voz-datos', ghToken: '', aiKey: '', aiModel: 'claude-sonnet-5-5' }, LS.get('dicta.settings', {}));
+  const settings = Object.assign({ autosave: true, speak: true, lang: 'es-MX', ghRepo: 'UlisesBernalR/notas-vos-datos', ghToken: '', aiKey: '', aiModel: 'claude-sonnet-5-5' }, LS.get('dicta.settings', {}));
   const meta = Object.assign({ shas: {}, dirty: [], last: null, readme: false, lastError: '' }, LS.get('dicta.meta', {}));
   const saveNotes = () => LS.set('dicta.notes', notes);
   const saveSettings = () => LS.set('dicta.settings', settings);

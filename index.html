@@ -99,14 +99,14 @@
       <div class="card">
         <h3>Sincronizar con GitHub</h3>
         <p class="muted small">Tus notas se guardan como archivos Markdown (compatibles con Obsidian) en un repositorio <strong>privado</strong>. Así las puedes ver desde la compu y Claude puede leerlas.</p>
-        <label class="field"><span>Repositorio</span><input id="setRepo" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="usuario/notas-voz-datos"></label>
+        <label class="field"><span>Repositorio</span><input id="setRepo" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="usuario/repositorio-privado"></label>
         <label class="field"><span>Token de GitHub</span><input id="setToken" type="password" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" autocomplete="off"></label>
         <details class="how">
           <summary>¿Cómo consigo el token?</summary>
           <ol>
             <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
             <li>Ponle un nombre (Dicta), expiración a tu gusto.</li>
-            <li>En «Repository access» elige <em>Only select repositories</em> y marca solo <strong>notas-voz-datos</strong>.</li>
+            <li>En «Repository access» elige <em>Only select repositories</em> y marca solo tu repositorio privado de notas (<strong>notas-vos-datos</strong>).</li>
             <li>En «Permissions → Repository» pon <strong>Contents: Read and write</strong>.</li>
             <li>Genera el token, cópialo y pégalo arriba. Se guarda solo en este dispositivo.</li>
           </ol>
