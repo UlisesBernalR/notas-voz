@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="description" content="Dicta: habla y se guarda. Gastos, pendientes e ideas por voz.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Dicta — notas por voz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Dicta</div>
+    <div class="top-right">
+      <button id="syncBtn" class="sync" data-state="off" aria-label="Estado de sincronización" title="Sincronización"></button>
+      <button id="btnSettings" class="icon-btn" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INICIO -->
+    <section id="view-inicio" class="view active" aria-label="Inicio">
+      <div class="hello"><h1 id="greet">Hola</h1><p id="today" class="muted"></p></div>
+      <div class="tiles">
+        <button class="tile" data-go="pendientes"><span class="tile-label">Para hoy</span><span class="tile-num" id="tileHoy">0</span><span class="tile-sub" id="tileHoySub">pendientes</span></button>
+        <button class="tile" data-go="gastos"><span class="tile-label" id="tileMesLabel">Gastado este mes</span><span class="tile-num" id="tileMes">$0</span><span class="tile-sub" id="tileMesSub">&nbsp;</span></button>
+      </div>
+      <form id="quickForm" class="quick" autocomplete="off">
+        <input id="quickInput" type="text" enterkeyhint="send" placeholder="Escribe o toca el micrófono…" aria-label="Escribe una nota o una pregunta">
+        <button type="submit" class="send" aria-label="Guardar o preguntar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div id="examples" class="chips examples" aria-label="Ejemplos"></div>
+      <div id="installBox" class="card install" hidden>
+        <div><strong>Instálala en tu celular</strong><div class="muted small">Se abre como app y funciona sin conexión.</div></div>
+        <button id="installBtn" class="btn small">Instalar</button>
+      </div>
+      <h2 class="section-title">Últimas notas</h2>
+      <div id="recent" class="list"></div>
+    </section>
+
+    <!-- PENDIENTES -->
+    <section id="view-pendientes" class="view" aria-label="Pendientes">
+      <h1>Pendientes</h1>
+      <div id="pendList"></div>
+    </section>
+
+    <!-- GASTOS -->
+    <section id="view-gastos" class="view" aria-label="Gastos">
+      <h1>Gastos</h1>
+      <div class="month-nav">
+        <button id="mPrev" class="icon-btn" aria-label="Mes anterior">‹</button>
+        <div id="mLabel" class="month-label"></div>
+        <button id="mNext" class="icon-btn" aria-label="Mes siguiente">›</button>
+      </div>
+      <div id="gastoSummary"></div>
+      <div id="gastoList"></div>
+    </section>
+
+    <!-- PREGUNTAR -->
+    <section id="view-preguntar" class="view" aria-label="Preguntar">
+      <h1>Preguntar</h1>
+      <p class="muted">Pregunta lo que quieras sobre lo que has guardado.</p>
+      <form id="askForm" class="quick" autocomplete="off">
+        <input id="askInput" type="text" enterkeyhint="search" placeholder="¿Cuánto gasté este mes?" aria-label="Pregunta">
+        <button type="submit" class="send" aria-label="Preguntar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </form>
+      <div id="askExamples" class="chips"></div>
+      <div id="answer"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="view-ajustes" class="view" aria-label="Ajustes">
+      <h1>Ajustes</h1>
+
+      <div class="card">
+        <h3>Dictado</h3>
+        <label class="row"><span>Guardar al terminar de hablar<small>Si lo apagas, te muestra el texto para revisarlo.</small></span><input type="checkbox" id="setAutosave" class="switch"></label>
+        <label class="row"><span>Leer respuestas en voz alta<small>Solo cuando preguntas hablando.</small></span><input type="checkbox" id="setSpeak" class="switch"></label>
+        <label class="field"><span>Idioma del dictado</span>
+          <select id="setLang">
+            <option value="es-MX">Español (México)</option>
+            <option value="es-ES">Español (España)</option>
+            <option value="es-US">Español (EE. UU.)</option>
+            <option value="es-AR">Español (Argentina)</option>
+            <option value="en-US">English (US)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>Sincronizar con GitHub</h3>
+        <p class="muted small">Tus notas se guardan como archivos Markdown (compatibles con Obsidian) en un repositorio <strong>privado</strong>. Así las puedes ver desde la compu y Claude puede leerlas.</p>
+        <label class="field"><span>Repositorio</span><input id="setRepo" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="usuario/notas-voz-datos"></label>
+        <label class="field"><span>Token de GitHub</span><input id="setToken" type="password" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" autocomplete="off"></label>
+        <details class="how">
+          <summary>¿Cómo consigo el token?</summary>
+          <ol>
+            <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+            <li>Ponle un nombre (Dicta), expiración a tu gusto.</li>
+            <li>En «Repository access» elige <em>Only select repositories</em> y marca solo <strong>notas-voz-datos</strong>.</li>
+            <li>En «Permissions → Repository» pon <strong>Contents: Read and write</strong>.</li>
+            <li>Genera el token, cópialo y pégalo arriba. Se guarda solo en este dispositivo.</li>
+          </ol>
+        </details>
+        <div class="btn-row">
+          <button id="btnTest" class="btn">Probar y sincronizar</button>
+          <button id="btnSyncNow" class="btn ghost">Sincronizar ahora</button>
+        </div>
+        <p id="syncMsg" class="muted small" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h3>Preguntarle a Claude (opcional)</h3>
+        <p class="muted small">Con una clave de la API de Anthropic, las preguntas se responden con Claude leyendo tus notas (ej. «¿qué necesito para lo que quiero hacer el sábado?»). Sin clave, la app responde sola las preguntas sobre gastos, fechas y pendientes.</p>
+        <label class="field"><span>Clave de API</span><input id="setAiKey" type="password" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" autocomplete="off"></label>
+        <label class="field"><span>Modelo</span><input id="setAiModel" type="text" autocapitalize="off" spellcheck="false" placeholder="claude-sonnet-5-5"></label>
+      </div>
+
+      <div class="card">
+        <h3>Tus datos</h3>
+        <div class="btn-row">
+          <button id="btnExportMd" class="btn ghost">Descargar Markdown</button>
+          <button id="btnExportJson" class="btn ghost">Descargar copia (JSON)</button>
+          <label class="btn ghost file">Importar JSON<input id="fileImport" type="file" accept="application/json,.json" hidden></label>
+        </div>
+        <div class="btn-row"><button id="btnWipe" class="btn danger">Borrar datos de este dispositivo</button></div>
+      </div>
+      <p class="muted small center">Dicta · el dictado usa el reconocimiento de voz de Chrome, necesita internet.</p>
+    </section>
+  </main>
+
+  <div id="live" class="live" hidden aria-live="polite"><div class="live-label">Escuchando…</div><div id="liveText" class="live-text"></div></div>
+  <button id="mic" class="mic" aria-label="Dictar" aria-pressed="false">
+    <span class="ring"></span><span class="ring r2"></span>
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+  </button>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-tab="inicio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
+    <button class="tab" data-tab="pendientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Pendientes</span><i id="badgePend" class="badge" hidden></i></button>
+    <span class="tab-gap" aria-hidden="true"></span>
+    <button class="tab" data-tab="gastos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1z"/><circle cx="16.5" cy="14" r="1.2"/></svg><span>Gastos</span></button>
+    <button class="tab" data-tab="preguntar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/><path d="M9.6 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1 .8-1 1.6M12 16.5v.01"/></svg><span>Preguntar</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="editDlg" class="dlg">
+    <form method="dialog" id="editForm">
+      <h3 id="editTitle">Editar nota</h3>
+      <label class="field"><span>Lo que dijiste</span><textarea id="editText" rows="3"></textarea></label>
+      <p id="editPreview" class="muted small"></p>
+      <div class="btn-row">
+        <button type="button" id="editSave" class="btn">Guardar</button>
+        <button type="button" id="editDone" class="btn ghost">Marcar hecha</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="editDelete" class="btn danger">Eliminar</button>
+        <button type="button" id="editCancel" class="btn ghost">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
